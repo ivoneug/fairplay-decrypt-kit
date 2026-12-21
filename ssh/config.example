@@ -1,0 +1,26 @@
+# Example SSH config for reaching an older jailbroken iOS device.
+#
+# Copy this to ./ssh/config (it is git-ignored) and edit the paths/host to
+# match your setup. decrypt_ipa.py reads it with `ssh -F <this file> <host>`.
+#
+# Typical arrangement: the device is exposed on a local forwarded port (e.g.
+# via ipret or a manual ssh tunnel), so HostName is 127.0.0.1 and the port is
+# the forward. Adjust to your environment.
+#
+# Old OpenSSH on iOS 3 may not support SFTP, so the pipeline uses `scp -O`
+# (legacy SCP protocol). The +ssh-rsa algorithm flags are needed because modern
+# OpenSSH clients disable the ssh-rsa (SHA-1) host/key algorithms by default.
+
+Host ipod
+  HostName 127.0.0.1
+  Port 2222
+  User root
+  HostKeyAlias ipod-touch
+  IdentityFile ./ssh/device_rsa
+  IdentitiesOnly yes
+  UserKnownHostsFile ./ssh/known_hosts
+  StrictHostKeyChecking accept-new
+  HostKeyAlgorithms +ssh-rsa
+  PubkeyAcceptedAlgorithms +ssh-rsa
+  ServerAliveInterval 15
+  ConnectTimeout 15

@@ -1,0 +1,19 @@
+.DS_Store
+
+# Local SSH config and private keys — never commit these.
+ssh/config
+ssh/*_rsa
+ssh/*_ed25519
+ssh/known_hosts
+*.pem
+*.key
+
+# Built dumper artifact (rebuild with src/build_dumper.sh).
+src/dd4.dylib
+*.dylib.part
+
+# Working / temp output.
+*.decrypted.ipa
+*.decrypted
+*.armv6
+*.part
